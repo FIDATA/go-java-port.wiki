@@ -10,7 +10,7 @@ byte[] a = makebytes(c);
 copy(a, d);
 ```
 
-However, except nice and compatible syntax, this doesn't add anything useful, what can't be done with a couple of lines in pure Java:
+However, this is syntactic sugar only. Except nice and compatible syntax, it doesn't add anything useful, what can't be done with a couple of lines in pure Java:
 ```java
 byte[] a = new byte[c];
 System.arraycopy(d, 0, a, 0, Math.min(d.length, a.length));

@@ -12,7 +12,7 @@ This page covers some ideas how slices could be implemented:
 1. Custom classes wrapping arrays
 2. [CharBuffer](docs.oracle.com/javase/8/docs/api/java/nio/CharBuffer.html) and other [Buffers](https://docs.oracle.com/javase/8/docs/api/java/nio/Buffer.html)
 3. [String implementation from JDK pre-7u6](http://hg.openjdk.java.net/jdk7u/jdk7u/jdk/file/617a55f2478b/src/share/classes/java/lang/String.java)
-4. [Boon](https://github.com/boonproject/boon
+4. [Boon](https://github.com/boonproject/boon)
 
 However, using slices is still not very efficient.
 

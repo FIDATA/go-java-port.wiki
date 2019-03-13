@@ -1,16 +1,18 @@
 Some guides to port code from Go to Java:
 
 [arabic,start="0"]
-. We make direct translation and don't try to implement the same features in more-Java-like style.
+. +++<del>+++We make direct translation and don't try to implement the same features in more-Java-like style+++</del>+++
 +
 --
-This allows us not to reinvent the wheel, to keep code as close to Go as possible,
-to avoid surprises and incompatibilities and update it whenever Go is updated.
++++<del>+++This allows us not to reinvent the wheel, to keep code as close to Go as possible,
+to avoid surprises and incompatibilities and update it whenever Go is updated.+++</del>+++
+
+There is link:What-to-Port[no time to mimicry the whole Go syntax].
 --
 
 . Basic syntax changes (`if`, `for` etc.) are obvious and not discussed.
 
-. In Java, array or String slices are not first-class citizens.
+. In Java, array or `String` slices are not first-class citizens.
 +
 --
 If a caller wants to apply a function to a slice of an array or a String, he would have ended copying it.
@@ -23,10 +25,10 @@ TODO
 
 To overcome this:
 
-.. Most functions that accept String or array are provided in two or three overloaded versions that also accept
+.. Most functions that accept `String` or array are provided in two or three overloaded versions that also accept
    optional starting and ending indices.
 
-.. Most String-handling functions are actually work on array of characters instead of String itself.
+.. Most `String`-handling functions actually work on arrays of characters instead of `String`-s themselves.
 
 When this is not relevant, string slices becomes calls of
 https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#substring-int-int-[String#substring]:
@@ -58,14 +60,20 @@ pattern.substring(i)
 ----
 |===
 Note that Go and Java both have the same behavior to exclude ending index.
+
+See link:Slices[separate page] with details on slices.
 --
 
 . Instead of returning errors, in Java we throw exceptions.
 
 . Java doesn't have built-in tuples. Since we don't return errors, most of the functions in Java return single values.
-For those who don't we expose results in instances of `*Result` immutable classes.
+For those which don't we expose results in instances of `*Result` immutable classes.
++
+--
+Another option could be to use Groovy's `Tuple` instances.
+--
 
-. There is no need to convert `char` to `string` during concatenation:
+. There is no need to convert `char` to `String` during concatenation:
 +
 --
 [options="header",cols="2"]
@@ -86,7 +94,7 @@ n = o + Separator
 |===
 --
 
-. TODO: Note on pointers and nil/null
+. TODO: Note on pointers and `nil`/`null`
 
 . Some optimizations may be applied, including:
 +

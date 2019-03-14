@@ -17,7 +17,7 @@ Go | Java | Notes
 `string`     | `String`    |
 `uint`       | -           | Java doesn't have implementation-specific types and any need for them
 `uint16`     | [`UShort`](http://www.jooq.org/products/jOOU/javadoc/latest/org/joou/UShort.html) | except UTF-16 characters
-`uint16`     | char        | for UTF-16 characters
+`uint16`     | `char`      | for UTF-16 characters
 `uint32`     | [`UInteger`](http://www.jooq.org/products/jOOU/javadoc/latest/org/joou/UInteger.html), [`UnsignedInteger`](https://google.github.io/guava/releases/27.0-jre/api/docs/com/google/common/primitives/UnsignedInteger.html) |
 `uint64`     | [`ULong`](http://www.jooq.org/products/jOOU/javadoc/latest/org/joou/ULong.html), [`UnsignedLong`](https://google.github.io/guava/releases/27.0-jre/api/docs/com/google/common/primitives/UnsignedLong.html) |
 `uint8`      | [`UByte`](http://www.jooq.org/products/jOOU/javadoc/latest/org/joou/UByte.html) |
